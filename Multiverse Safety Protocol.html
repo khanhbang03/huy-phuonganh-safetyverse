@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiverse Safety Protocol v∞</title>
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-pink: #ff007f;
+            --neon-green: #39ff14;
+            --bg-dark: #0a0a12;
+            --panel-bg: rgba(16, 16, 28, 0.75);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px);
+            background-size: 550px 550px, 350px 350px;
+            background-position: 0 0, 40px 60px;
+            animation: travel 60s linear infinite;
+        }
+
+        @keyframes travel {
+            from { background-position: 0 0, 40px 60px; }
+            to { background-position: 550px 550px, 390px 410px; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            border: 2px solid var(--neon-blue);
+            padding: 20px;
+            background: var(--panel-bg);
+            box-shadow: 0 0 20px var(--neon-blue);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        header h1 {
+            color: var(--neon-blue);
+            margin: 0;
+            font-size: 2rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .subtitle {
+            color: var(--neon-pink);
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        .universe-selector {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .u-btn {
+            background: transparent;
+            border: 1px solid var(--neon-pink);
+            color: #fff;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 5px var(--neon-pink);
+        }
+
+        .u-btn:hover, .u-btn.active {
+            background: var(--neon-pink);
+            color: #000;
+            box-shadow: 0 0 15px var(--neon-pink);
+            font-weight: bold;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+
+        .panel {
+            background: var(--panel-bg);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            padding: 20px;
+            position: relative;
+            backdrop-filter: blur(5px);
+        }
+
+        .panel h2 {
+            margin-top: 0;
+            border-bottom: 1px solid var(--neon-blue);
+            padding-bottom: 10px;
+            color: var(--neon-blue);
+            font-size: 1.3rem;
+        }
+
+        .protocol-card {
+            background: rgba(255,255,255,0.03);
+            border-left: 4px solid var(--neon-green);
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+
+        .protocol-card h3 {
+            margin: 0 0 10px 0;
+            color: var(--neon-green);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            background: rgba(57, 255, 20, 0.2);
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            margin-bottom: 10px;
+        }
+
+        /* Universe Link Graph Visualization */
+        .graph-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 300px;
+            border: 1px dashed var(--neon-blue);
+            position: relative;
+        }
+
+        .node {
+            padding: 10px;
+            border: 1px solid #fff;
+            background: #000;
+            text-align: center;
+            font-size: 0.85rem;
+            position: absolute;
+        }
+
+        #node-huy {
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 10px var(--neon-pink);
+            top: 40px; left: 30px;
+        }
+
+        #node-pa {
+            border-color: var(--neon-green);
+            box-shadow: 0 0 10px var(--neon-green);
+            top: 40px; right: 30px;
+        }
+
+        #node-system {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue);
+            bottom: 40px; left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .log-feed {
+            font-size: 0.8rem;
+            max-height: 150px;
+            overflow-y: auto;
+            color: #aaa;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 10px;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .log-entry {
+            margin-bottom: 5px;
+            border-bottom: 1px dashed rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Multiverse Safety Protocol v∞</h1>
+        <div class="subtitle">Hệ thống giám sát an toàn nền tảng xuyên không-thời gian</div>
+        <div style="margin-top: 10px; font-size: 0.8rem; color: #888;">Cơ sở dữ liệu tự động đồng bộ | Thực tại hiện tại: <span id="clock"></span></div>
+    </header>
+
+    <div class="universe-selector">
+        <button class="u-btn active" onclick="switchUniverse('A')">Vũ Trụ A (Vật Lý)</button>
+        <button class="u-btn" onclick="switchUniverse('B')">Vũ Trụ B (Portal)</button>
+        <button class="u-btn" onclick="switchUniverse('Omega')">Vũ Trụ Ω (Reset)</button>
+    </div>
+
+    <div class="grid">
+        <div class="panel">
+            <h2>GIAO THỨC TẠI VŨ TRỤ <span id="current-u-title">A</span></h2>
+            
+            <div class="protocol-card">
+                <span class="status-badge">LAYER 1</span>
+                <h3>🔥 Phòng Cháy Chữa Cháy (Fire Layer)</h3>
+                <p><strong>Vị trí thiết bị:</strong> Tồn tại tại mọi điểm giao thoa không-thời gian có mặt Huy.</p>
+                <p><strong>Chu kỳ kiểm định:</strong> <span id="fire-check">6 tháng/lần (Tiêu chuẩn hành lang)</span></p>
+                <p><strong>Lối thoát hiểm tối ưu:</strong> <span id="fire-escape">Hành lang vật lý dẫn ra cầu thang bộ tòa nhà.</span></p>
+            </div>
+
+            <div class="protocol-card">
+                <span class="status-badge">LAYER 2</span>
+                <h3>🧠 Sơ Cứu Y Tế (Medical Layer)</h3>
+                <p><strong>Tủ thuốc cứu thương:</strong> Nằm cạnh vị trí Nguyễn Phương Anh xuất hiện đầu tiên khi phát hiện cảnh báo rủi ro (Tỷ lệ đồng bộ: 70%).</p>
+                <p><strong>Nhân sự phản ứng nhanh:</strong> <span id="med-response">Nguyễn Đình Huy giữ vai trò kích hoạt chuỗi phản ứng y tế tự động.</span></p>
+            </div>
+
+            <div class="protocol-card">
+                <span class="status-badge">LAYER 3</span>
+                <h3>🧾 An Toàn Dữ Liệu (Data Layer)</h3>
+                <p><strong>Xử lý tài liệu mật:</strong> <span id="data-shred">Sử dụng máy hủy giấy cơ học tiêu chuẩn quốc tế.</span></p>
+                <p><strong>Xác thực phòng Server:</strong> Yêu cầu Nguyễn Đình Huy và Nguyễn Phương Anh đồng bộ sinh trắc học và ký số đồng thời.</p>
+            </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 20px;">
+            <div class="panel">
+                <h2>UNIVERSE LINK GRAPH</h2>
+                <div class="graph-container">
+                    <div class="node" id="node-huy">ND. HUY<br><small>[Risk Node]</small></div>
+                    <div class="node" id="node-pa">NP. ANH<br><small>[Stability Node]</small></div>
+                    <div class="node" id="node-system">BASELINE LAW<br><small>[Sổ Tay An Toàn]</small></div>
+                    
+                    <div style="font-size:0.7rem; color:var(--neon-blue); position:absolute; bottom:10px; text-align:center; width:100%;">
+                        Huy (Phản ứng nhanh) ⟷ Phương Anh (Điều phối)
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>LOG QUÉT ĐA VŨ TRỤ</h2>
+                <div class="log-feed" id="log-feed">
+                    <div class="log-entry">[00:00:01] Khởi tạo hệ thống kiểm tra an toàn...</div>
+                    <div class="log-entry">[00:00:02] Đồng bộ trạng thái Huy & Phương Anh thành công.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Cập nhật thời gian thực tại
+    setInterval(() => {
+        const now = new Date();
+        document.getElementById('clock').innerText = now.toISOString();
+    }, 1000);
+
+    // Dữ liệu cấu hình các vũ trụ
+    const universeData = {
+        'A': {
+            title: 'A (Vật Lý Tiêu Chuẩn)',
+            fireCheck: 'Định kỳ 6 tháng (Hệ thống cơ học vật lý ổn định)',
+            fireEscape: 'Hành lang vật lý, di chuyển theo bảng chỉ dẫn phát sáng.',
+            medResponse: 'Nguyễn Đình Huy đóng vai trò người kích hoạt chuỗi phản ứng sơ cứu tự động.',
+            dataShred: 'Sử dụng hệ thống máy hủy giấy vật lý tiêu chuẩn.'
+        },
+        'B': {
+            title: 'B (Dịch Chuyển Không Gian)',
+            fireCheck: 'Tự động kiểm tra mỗi 6 giây khi phát hiện chỉ số nhiệt độ biến thiên đột biến.',
+            fireEscape: 'Cổng dịch chuyển tức thời (Portal) do Nguyễn Phương Anh chủ động kích hoạt.',
+            medResponse: 'Nguyễn Phương Anh tích hợp thẳng vào hệ thống AI y tế lõi của tòa nhà.',
+            dataShred: 'Dữ liệu tự động phân rã lượng tử ngay lập tức nếu không có chữ ký xác thực từ Huy.'
+        },
+        'Omega': {
+            title: 'Ω (Reset Thực Tại)',
+            fireCheck: 'Liên tục theo thời gian thực (Quantum Monitoring)',
+            fireEscape: 'Reset và đảo ngược toàn bộ không gian làm việc về trạng thái an toàn gần nhất.',
+            medResponse: 'Huy và Phương Anh tạo thành vùng cộng hưởng sinh học, tự động hồi phục chỉ số an toàn.',
+            dataShred: 'Máy chủ vật lý không tồn tại cố định; chỉ xuất hiện khi cả Huy và Phương Anh đồng thời quan sát.'
+        }
+    };
+
+    function switchUniverse(uKey) {
+        // Đổi trạng thái active của nút
+        document.querySelectorAll('.u-btn').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        // Cập nhật nội dung giao diện theo vũ trụ
+        const data = universeData[uKey];
+        document.getElementById('current-u-title').innerText = data.title;
+        document.getElementById('fire-check').innerText = data.fireCheck;
+        document.getElementById('fire-escape').innerText = data.fireEscape;
+        document.getElementById('med-response').innerText = data.medResponse;
+        document.getElementById('data-shred').innerText = data.dataShred;
+
+        // Thêm log mới
+        const logFeed = document.getElementById('log-feed');
+        const timestamp = new Date().toLocaleTimeString();
+        logFeed.innerHTML += `<div class="log-entry" style="color: var(--neon-pink)">[${timestamp}] Đã chuyển đổi vùng quan sát sang Vũ Trụ ${uKey}...</div>`;
+        logFeed.scrollTop = logFeed.scrollHeight;
+    }
+</script>
+</body>
+</html>
